@@ -13,14 +13,24 @@ import random as rd
 from math import sqrt as sqroot
 
 
+usr = os.path.expanduser('~')
+historypth = f'{usr}{os.sep}history-gamerocket.txt'
+folderpth = os.path.dirname(__file__)
+
+
 def help():
     "print help message"
     return """** game rocket help **
+
+how to play:
+- click the button 'yes' in the upper left corner to start (or 'no' to exit)
+- click '[direction] arrow button' on your keyboard to move to that direction (<-, ->, [], [down arrow])
+- you have the amount of life (shown in screen), if hit the meteor, lose 1 life
+- when score = 101, 201, 301, ..., heart will appear, if hit that, +3 life
+
 when run in state __main__:
 - wait 0.5 sec
-- click the button 'yes' in the upper left corner to start (or 'no' to exit)
-- click '[direction] arrow button' on your keyboard to move to that direction (<-, ->, ^, [down arrow])
-- you have the amount of life (shown in screen), if hit the meteor, lose 1
+- then play
 
 when imported:
 - run startgame()
@@ -29,15 +39,35 @@ when imported:
 """
 
 
-def openfile():
+def openmain():
     "open this file to see code inside"
-    with open(__file__, 'r', encoding='utf-8') as f2coding:
+    with open(__file__, 'a+', encoding='utf-8') as f2coding:
         codefile = f2coding.read()
     return [codefile, __file__]
 
 
+def openlog():
+    "open the rocket game history"
+    global historypth
+    check = os.path.exists(historypth)
+    with open(historypth, 'a+', encoding='utf-8') as f:
+        logfile = f.read()
+    return [logfile, check]
+
+
+def del_history():
+    "delete history"
+    global historypth
+    try:
+        os.remove(historypth)
+    except Exception as e:
+        return [f'{type(e).__name__}: {e}', historypth]
+    return ['[done]', historypth]
+
+
 def startgame(file:bool=True):
     "starting rocket game"
+    global historypth
     r = Tk()
     r.geometry('200x200')
     wpc = r.winfo_screenwidth()
@@ -61,17 +91,18 @@ def startgame(file:bool=True):
     if hpc > 1380:
         hpc = 1380
     explode = mixer.Sound("explosion.wav")
-    usr = os.path.expanduser('~')
-    historypth = f'{usr}{os.sep}history-gamerocket.txt'
     if file:
         try:
             with open(historypth, 'x', encoding='utf-8') as f:
                 f.write("ROCKET GAME HISTORY")
                 f.write('\n\n\n')
                 f.write('-' * 50)
-                f.write('\n')
+                f.write('\n' * 5)
         except FileExistsError:
-            pass
+            with open(historypth, 'a', encoding='utf-8') as f:
+                f.write('\n')
+                f.write('# # # # # #')
+                f.write('\n')
         with open(historypth, 'a', encoding='utf-8') as f:
             f.write(f'file path: {__file__}\n')
             f.write('start at: ' + str(clockcount[0]) + '\n')
@@ -352,6 +383,13 @@ def startgame(file:bool=True):
             heart -= 1
             mex11 = wpc + 100
         if heart <= 0 and not errorlevel:
+            if file:
+                endtheclock = bulprint.clock1end()
+                with open(historypth, 'a', encoding='utf-8') as f:
+                    f.write("end by: NO MORE HEALTH\n")
+                    f.write(f"score: {score}\n")
+                    f.write(f'time to play: {endtheclock[1]}\n')
+                    f.write(f'end at: {endtheclock[0]}')
             cantmove = (xred, yred, rx, ry, mex, mex2, mex3, mex4, mex5, mex6, mex7, mex8, mex9, mex10, mex11, mey, mey2, mey3, mey4, mey5, mey6)
             playmusic = True
             errorlevel = True
@@ -382,9 +420,6 @@ def startgame(file:bool=True):
         s.blit(healthword, (0, 20))
         clock.tick(60)
         display.update()
-
-
-folderpth = os.path.dirname(__file__)
 
 
 if __name__ == '__main__':
