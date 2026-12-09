@@ -161,12 +161,12 @@ def startgame(file:bool=True):
             if events.type == QUIT:
                 if file:
                     if not noend:
-                    endtheclock = bulprint.clock1end()
-                    with open(historypth, 'a', encoding='utf-8') as f:
-                        f.write("end by: CLOSE WINDOW 'X'\n")
-                        f.write(f"score: {score}\n")
-                        f.write(f'time to play: {endtheclock[1]}\n')
-                        f.write(f'end at: {endtheclock[0]}')
+                        endtheclock = bulprint.clock1end()
+                        with open(historypth, 'a', encoding='utf-8') as f:
+                            f.write("end by: CLOSE WINDOW 'X'\n")
+                            f.write(f"score: {score}\n")
+                            f.write(f'time to play: {endtheclock[1]}\n')
+                            f.write(f'end at: {endtheclock[0]}')
                 return
             if events.type == KEYDOWN:
                 if events.key == K_ESCAPE:
