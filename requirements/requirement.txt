@@ -1,0 +1,3 @@
+# for the core of the game
+# version(s) is not verified
+pygame
