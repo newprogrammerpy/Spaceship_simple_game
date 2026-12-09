@@ -155,10 +155,12 @@ def startgame(file:bool=True):
     heart = 5
     hcount = 0
     listroi = list(range(0, wpc-100-40))
+    noend = False
     while True:
         for events in event.get():
             if events.type == QUIT:
                 if file:
+                    if not noend
                     endtheclock = bulprint.clock1end()
                     with open(historypth, 'a', encoding='utf-8') as f:
                         f.write("end by: CLOSE WINDOW 'X'\n")
@@ -169,12 +171,13 @@ def startgame(file:bool=True):
             if events.type == KEYDOWN:
                 if events.key == K_ESCAPE:
                     if file:
-                        endtheclock = bulprint.clock1end()
-                        with open(historypth, 'a') as f:
-                            f.write("end by: TYPING ESCAPE CHAR\n")
-                            f.write(f"score: {score}\n")
-                            f.write(f'time to play: {endtheclock[1]}\n')
-                            f.write(f'end at: {endtheclock[0]}')
+                        if not noend:
+                            endtheclock = bulprint.clock1end()
+                            with open(historypth, 'a') as f:
+                                f.write("end by: TYPING ESCAPE CHAR\n")
+                                f.write(f"score: {score}\n")
+                                f.write(f'time to play: {endtheclock[1]}\n')
+                                f.write(f'end at: {endtheclock[0]}')
                     return
                 if events.key == K_DOWN:
                     md = True
@@ -393,6 +396,7 @@ def startgame(file:bool=True):
             cantmove = (xred, yred, rx, ry, mex, mex2, mex3, mex4, mex5, mex6, mex7, mex8, mex9, mex10, mex11, mey, mey2, mey3, mey4, mey5, mey6)
             playmusic = True
             errorlevel = True
+            noend = True
         if playmusic:
             def startgameagain(file_:bool):
                 r.destroy()
