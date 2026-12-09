@@ -1,6 +1,5 @@
 __author__ = None
 __version__ = 0
-__requirment__ = "pygame>=2.5"
 __doc__ = "'print(help())' to see"
 
 
@@ -167,6 +166,7 @@ def startgame(file:bool=True):
                             f.write(f"score: {score}\n")
                             f.write(f'time to play: {endtheclock[1]}\n')
                             f.write(f'end at: {endtheclock[0]}')
+                quit()
                 return
             if events.type == KEYDOWN:
                 if events.key == K_ESCAPE:
@@ -178,6 +178,7 @@ def startgame(file:bool=True):
                                 f.write(f"score: {score}\n")
                                 f.write(f'time to play: {endtheclock[1]}\n')
                                 f.write(f'end at: {endtheclock[0]}')
+                    quit()
                     return
                 if events.key == K_DOWN:
                     md = True
@@ -426,8 +427,9 @@ def startgame(file:bool=True):
         display.update()
 
 
-if __name__ == '__main__':
+if __name__ == '__main__':  # change file extension to '.py' to see the words
     os.system(f'cd /d "{folderpth}"' if os.name == 'nt' else f'cd "{folderpth}"')
     bulprint.print('\n\n')
     bulprint.print(f'starting... ({datetime.now().strftime("%Y/%m/%d-%H:%M:%S")}, {sys.executable})', time=0.5)
     startgame()
+    print('done')
