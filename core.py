@@ -160,7 +160,7 @@ def startgame(file:bool=True):
         for events in event.get():
             if events.type == QUIT:
                 if file:
-                    if not noend
+                    if not noend:
                     endtheclock = bulprint.clock1end()
                     with open(historypth, 'a', encoding='utf-8') as f:
                         f.write("end by: CLOSE WINDOW 'X'\n")
