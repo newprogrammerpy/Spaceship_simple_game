@@ -1,0 +1,2 @@
+# if you cannot install pygame, you need to install pygame-ce
+pygame-ce
