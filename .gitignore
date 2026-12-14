@@ -1,2 +1,5 @@
 old/
 test.py
+!*LICENSE*
+!*.md
+psf/
