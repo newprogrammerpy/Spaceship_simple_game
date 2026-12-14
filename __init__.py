@@ -1,5 +1,5 @@
 from core import *
-import easy_core
+import easy_core as easy
 import core
 if __name__ == '__main__':
     core.os.system(f'cd /d "{core.folderpth}"' if os.name == 'nt' else f'cd "{core.folderpth}"')
