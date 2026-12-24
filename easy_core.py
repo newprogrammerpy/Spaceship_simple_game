@@ -198,14 +198,14 @@ def startgame(file:bool=True):
                 if events.key == K_UP:
                     mu = False
         if score <= 200:
-            meyc = 7
+            meyc = 8
             rcc = 7
         elif score <= 500:
-            rcc = 8
-            meyc = 9
+            rcc = 8.5
+            meyc = 7.2
         else:
             rcc = 9
-            meyc = 10.5
+            meyc = 8
         if ml:
             rx -= rcc
         if mr:
@@ -351,7 +351,7 @@ def startgame(file:bool=True):
         kc11 = sqroot((rx - mex11) ** 2 + (ry - mey6) ** 2)
         kch = sqroot((rx - xred) ** 2 + (ry - yred) ** 2)
         if kch <= 80:
-            heart += 3
+            heart += 5
             xred = wpc + 100
         if kc <= 80:
             heart -= 1
