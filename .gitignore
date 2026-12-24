@@ -2,4 +2,4 @@ old/
 test.py
 !*LICENSE.txt
 !*.md
-psf/
+psf/*
