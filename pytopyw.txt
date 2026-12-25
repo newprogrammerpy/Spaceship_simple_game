@@ -1,0 +1,2 @@
+NOTE:
+You can change core.pyw and easy_core.pyw to core.py and easy_core.py to see the console
