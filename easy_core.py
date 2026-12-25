@@ -89,7 +89,7 @@ def startgame(file:bool=True):
         wpc = 1380
     if hpc > 1380:
         hpc = 1380
-    explode = mixer.Sound("explosion.wav")
+    explode = mixer.Sound("resources/explosion.wav")
     if file:
         try:
             with open(historypth, 'x', encoding='utf-8') as f:
