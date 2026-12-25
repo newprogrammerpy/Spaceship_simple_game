@@ -107,12 +107,12 @@ def startgame(file:bool=True):
             f.write('start at: ' + str(clockcount[0]) + '\n')
     s = display.set_mode((wpc - 100, hpc - 100))
     display.set_caption('rocket game')
-    bg = image.load('nebula.png')
+    bg = image.load('resources/nebula.png')
     s.blit(bg, (0, 0))
-    icon = image.load('icon.ico')
-    boom = image.load('broke.png')
-    rocket = image.load('rocket.png')
-    m = image.load('meteor.png')
+    icon = image.load('resources/icon.ico')
+    boom = image.load('resources/broke.png')
+    rocket = image.load('resources/rocket.png')
+    m = image.load('resources/meteor.png')
     display.set_icon(icon)
     rx = (wpc - 100) / 2.5
     ry = (hpc - 100) / 2.5
@@ -120,7 +120,7 @@ def startgame(file:bool=True):
     clock = time.Clock()
     yred = -40
     xred = rd.randint(0, wpc - 100 - 40)
-    red = image.load('heart.png')
+    red = image.load('resources/heart.png')
     redd = False
     ml = False
     mr = False
